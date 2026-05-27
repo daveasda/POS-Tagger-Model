@@ -1,37 +1,38 @@
 import nltk
 from nltk.corpus import brown
-nltk.download('brown')
-nltk.download('universal_tagset')
 
-# Load the Brown corpus with universal tagset
-tagged_sentences = brown.tagged_sents(tagset='universal')
+nltk.download("brown")
+nltk.download("universal_tagset")
 
-print(tagged_sentences[0])  # Print the first tagged sentence
-print(f"Total number of tagged sentences: {len(tagged_sentences)}"  )
+tagged_sentences = brown.tagged_sents(tagset="universal")
 
-word_list = []
-tag_list = []
-
-unique_words = set(word_list)
-unique_tags = set(tag_list)
+# PASS 1: collect unique words and tags
+unique_words = set()
+unique_tags = set()
 
 for sentence in tagged_sentences:
     for word, tag in sentence:
-        word_list.append(word)
-        tag_list.append(tag)
         unique_words.add(word)
-        unique_tags.add(tag)    
+        unique_tags.add(tag)
 
+# PASS 2: build dictionaries once
 word_to_id = {word: i for i, word in enumerate(sorted(unique_words))}
 tag_to_id = {tag: i for i, tag in enumerate(sorted(unique_tags))}
 
+# PASS 3: convert each sentence to IDs
+all_word_ids = []
+all_tag_ids = []
 
-# Get the first 10 items as a list of tuples
-first_10_items = list(word_to_id.items())[:10]
+for sentence in tagged_sentences:
+    sentence_word_ids = []
+    sentence_tag_ids = []
 
-# Print them line by line
-for key, value in first_10_items:
-    print(f"{key}: {value}")
+    for word, tag in sentence:
+        sentence_word_ids.append(word_to_id[word])
+        sentence_tag_ids.append(tag_to_id[tag])
 
-print(f"Total unique words: {len(unique_words)}")
-print(f"Total unique tags: {len(unique_tags)}")
+    all_word_ids.append(sentence_word_ids)
+    all_tag_ids.append(sentence_tag_ids)
+
+print(all_word_ids[0])
+print(all_tag_ids[0])
